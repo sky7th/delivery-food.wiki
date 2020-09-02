@@ -26,8 +26,54 @@
 
 
 ## API
-### /members/address/1 [GET]
-#### 응답
+
+### 회원 주소 리스트 조회
+#### /members/address [GET]
+##### 응답
+```json
+{
+  "memberAddresses": [
+    {
+      "id": 2,
+      "address": {
+        "buildingManagementNumber": "2818510200103400000086259",
+        "cityName": "인천광역시",
+        "countryName": "연수구",
+        "townName": "선학동",
+        "administrativeBuildingName": "선학동",
+        "zipCode": "21938",
+        "roadName": "선학로",
+        "buildingDetailName": "6동",
+        "buildingNameForCountry": "대진아파트",
+        "buildingCenterPointX": 929102.580083,
+        "buildingCenterPointY": 1936176.614063
+      },
+      "detailedAddress": "000동 101호"
+    },
+    {
+      "id": 3,
+      "address": {
+        "buildingManagementNumber": "2818510200103400000106564",
+        "cityName": "인천광역시",
+        "countryName": "연수구",
+        "townName": "선학동",
+        "administrativeBuildingName": "선학동",
+        "zipCode": "21938",
+        "roadName": "선학로",
+        "buildingDetailName": "7동",
+        "buildingNameForCountry": "대진아파트",
+        "buildingCenterPointX": 929110.821364,
+        "buildingCenterPointY": 1936206.192952
+      },
+      "detailedAddress": "001동 201호"
+    }
+  ]
+}
+```
+
+### 회원 상세 조회
+#### /members/address/1 [GET]
+##### 응답
 ```json
 {
   "id": 1,
@@ -45,15 +91,16 @@
 }
 ```
 
-### /members/address [POST]
-#### 요청
+### 회원 주소 등록
+#### /members/address [POST]
+##### 요청
 ```json
 {
   "addressCode": "2818510200103400000086259",
   "detailedAddress": "000동 000호"
 }
 ```
-#### 응답
+##### 응답
 ```json
 {
   "id": 1,
@@ -62,15 +109,16 @@
 }
 ```
 
-### /members/address/1 [PUT]
-#### 요청
+### 회원 주소 수정
+#### /members/address/1 [PUT]
+##### 요청
 ```json
 {
   "addressCode": "2818510200103400000086259",
   "detailedAddress": "000동 001호"
 }
 ```
-#### 응답
+##### 응답
 ```json
 {
   "id": 1,
@@ -78,7 +126,6 @@
   "detailedAddress": "000동 001호"
 }
 ```
-
 
 ## Owner
 ### 가입 시 필수 입력
