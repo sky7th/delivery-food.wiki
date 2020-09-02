@@ -45,3 +45,67 @@
 #### 주문안내, 원산지
 - 주문안내 수정
 - 원산지 수정
+
+
+### /owners/shops [POST]
+#### 요청
+```json
+{
+  "name": "000치킨",
+  "operatingTime": "00:00 ~ 00:00",
+  "deliveryType": "DELIVERABLE",
+  "minOrderAmount": 10000,
+  "businessNumber": "123123123",
+  "introduction": "000치킨입니다~ 마싯닭이말입니닭",
+  "guide": "할인행사 000 중입니다~",
+  "address": {
+    "": ""
+    "": ""
+  }
+}
+```
+#### 응답
+```json
+{
+  "id": 1,
+  "addressCode": "2818510200100080001000001",
+  "detailedAddress": "000동 000호"
+}
+```
+
+### 가게 배달 구역 수정
+#### /owners/shops/1/deliveryArea [POST]
+##### 요청
+```json
+{
+  "townCodes": [
+    "2818510200100080001000001",
+    "2818510200100080001000002",
+    "2818510200100080001000003"
+  ]
+}
+```
+##### 응답
+```json
+{
+  "name": "000치킨",
+  "status": "ACTIVE",
+  "operatingTime": "00:00 ~ 00:00",
+  "deliveryType": "DELIVERABLE",
+  "minOrderAmount": 10000,
+  "businessNumber": "123123123",
+  "introduction": "000치킨입니다~ 마싯닭이말입니닭",
+  "guide": "할인행사 000 중입니다~",
+  "addressCode": "2818510200100960021057993",
+  "deliveryAreaTowns": [
+    {
+      "townCode": "2818510200"
+      "townName": "선학동"
+    },
+    {
+      "townCode": "2818510201"
+      "townName": "연수동"
+    }
+  ]
+}
+```
