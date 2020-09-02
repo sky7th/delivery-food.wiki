@@ -77,7 +77,7 @@
       "townName": "선학동"
     },
     {
-      "townCode": "2818510201",
+      "townCode": "2818510300",
       "townName": "연수동"
     }
   ]
