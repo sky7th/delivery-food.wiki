@@ -24,6 +24,62 @@
   - 위의 문제점들을 방지하기 위해 @Async을 추가한다.
   - @Async를 사용한 메서드는 기존 스레드와 분리되게 된다. 비동기로 동작하기 때문에 메일 발송 메서드에서 블록 되더라도 가입에 대한 응답 대기는 사라지게 되고 스레드가 다르기 때문에 트랜잭션도 자연스럽게 분리가 된다.
 
+
+## API
+### /members/address/1 [GET]
+#### 응답
+```json
+{
+  "id": 1,
+  "email": "xoghk0523@gmail.com",
+  "username": "태화",
+  "emailVerified": true,
+  "imageUrl": null,
+  "memberAddressResponseDtos":[
+    {
+      "id": 1,
+      "addressCode": "2818510200100080001000001",
+      "detailedAddress": "000동 001호"
+    }
+  ]
+}
+```
+
+### /members/address [POST]
+#### 요청
+```json
+{
+  "addressCode": "2818510200100080001000001",
+  "detailedAddress": "000동 000호"
+}
+```
+#### 응답
+```json
+{
+  "id": 1,
+  "addressCode": "2818510200100080001000001",
+  "detailedAddress": "000동 000호"
+}
+```
+
+### /members/address/1 [PUT]
+#### 요청
+```json
+{
+  "addressCode": "2818510200100080001000001",
+  "detailedAddress": "000동 001호"
+}
+```
+#### 응답
+```json
+{
+  "id": 1,
+  "addressCode": "2818510200100080001000001",
+  "detailedAddress": "000동 001호"
+}
+```
+
+
 ## Owner
 ### 가입 시 필수 입력
 - 닉네임(unique)
