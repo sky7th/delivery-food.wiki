@@ -57,7 +57,8 @@
   "minOrderAmount": 10000,
   "businessNumber": "123123123",
   "introduction": "000치킨입니다~ 마싯닭이말입니닭",
-  "telNumber": "032-0000-0000"
+  "telNumber": "032-0000-0000",
+  "": 
 }
 ```
 ##### 응답
@@ -93,18 +94,19 @@
   "businessNumber": "123123123",
   "introduction": "000치킨입니다~ 마싯닭이말입니닭",
   "guide": "할인행사 000 중입니다~",
+  "telNumber": "032-0000-0000",
   "address": {
-    "buildingManagementNumber": "2818510200100330004013986",
+    "buildingManagementNumber": "2818510200100310003000001",
     "cityName": "인천광역시",
     "countryName": "연수구",
     "townName": "선학동",
     "administrativeBuildingName": "선학동",
     "zipCode": "선학동",
-    "roadName": "예술로22번길",
+    "roadName": "경원대로588번길",
     "buildingDetailName": "주건축물제1동",
     "buildingNameForCountry": "향모빌딩",
-    "buildingCenterPointX": "928967.885856",
-    "buildingCenterPointY": "1937759.414765"
+    "buildingCenterPointX": "928964.104127",
+    "buildingCenterPointY": "1937751.790796"
   },
   "deliveryAreaTowns": [
     {
