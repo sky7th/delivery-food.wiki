@@ -59,8 +59,18 @@
   "introduction": "000치킨입니다~ 마싯닭이말입니닭",
   "guide": "할인행사 000 중입니다~",
   "address": {
-    "": ""
-    "": ""
+    "buildingManagementNumber": "",
+    "cityName": "",
+    "countryName": "",
+    "townName": "",
+    "administrativeBuildingName": "",
+    "zipCode": "",
+    "roadName": "",
+    "": "",
+    "": "",
+    "": "",
+    "": "",
+    "": "",
   }
 }
 ```
@@ -99,11 +109,11 @@
   "addressCode": "2818510200100960021057993",
   "deliveryAreaTowns": [
     {
-      "townCode": "2818510200"
+      "townCode": "2818510200",
       "townName": "선학동"
     },
     {
-      "townCode": "2818510201"
+      "townCode": "2818510201",
       "townName": "연수동"
     }
   ]
