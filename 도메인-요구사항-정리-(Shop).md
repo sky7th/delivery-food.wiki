@@ -46,9 +46,9 @@
 - 주문안내 수정
 - 원산지 수정
 
-
-### /owners/shops [POST]
-#### 요청
+### 가게 입점 신청
+#### /owners/shops/apply [POST]
+##### 요청
 ```json
 {
   "name": "000치킨",
@@ -57,30 +57,12 @@
   "minOrderAmount": 10000,
   "businessNumber": "123123123",
   "introduction": "000치킨입니다~ 마싯닭이말입니닭",
-  "guide": "할인행사 000 중입니다~",
-  "address": {
-    "buildingManagementNumber": "",
-    "cityName": "",
-    "countryName": "",
-    "townName": "",
-    "administrativeBuildingName": "",
-    "zipCode": "",
-    "roadName": "",
-    "": "",
-    "": "",
-    "": "",
-    "": "",
-    "": "",
-  }
+  "telNumber": "032-0000-0000"
 }
 ```
-#### 응답
+##### 응답
 ```json
-{
-  "id": 1,
-  "addressCode": "2818510200100080001000001",
-  "detailedAddress": "000동 000호"
-}
+상태코드 200 OK면 완료
 ```
 
 ### 가게 배달 구역 수정
@@ -88,10 +70,15 @@
 ##### 요청
 ```json
 {
-  "townCodes": [
-    "2818510200100080001000001",
-    "2818510200100080001000002",
-    "2818510200100080001000003"
+  "deliveryAreaTowns": [
+    {
+      "townCode": "2818510200",
+      "townName": "선학동"
+    },
+    {
+      "townCode": "2818510201",
+      "townName": "연수동"
+    }
   ]
 }
 ```
@@ -106,7 +93,19 @@
   "businessNumber": "123123123",
   "introduction": "000치킨입니다~ 마싯닭이말입니닭",
   "guide": "할인행사 000 중입니다~",
-  "addressCode": "2818510200100960021057993",
+  "address": {
+    "buildingManagementNumber": "2818510200100330004013986",
+    "cityName": "인천광역시",
+    "countryName": "연수구",
+    "townName": "선학동",
+    "administrativeBuildingName": "선학동",
+    "zipCode": "선학동",
+    "roadName": "예술로22번길",
+    "buildingDetailName": "주건축물제1동",
+    "buildingNameForCountry": "향모빌딩",
+    "buildingCenterPointX": "928967.885856",
+    "buildingCenterPointY": "1937759.414765"
+  },
   "deliveryAreaTowns": [
     {
       "townCode": "2818510200",
