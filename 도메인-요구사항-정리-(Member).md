@@ -27,6 +27,19 @@
 
 ## API
 
+### 회원 상세 조회
+#### /members/1 [GET]
+##### 응답
+```json
+{
+  "id": 1,
+  "email": "xoghk0523@gmail.com",
+  "username": "태화",
+  "emailVerified": true,
+  "imageUrl": null
+}
+```
+
 ### 회원 주소 리스트 조회
 #### /members/address [GET]
 ##### 응답
@@ -71,26 +84,6 @@
 }
 ```
 
-### 회원 상세 조회
-#### /members/address/1 [GET]
-##### 응답
-```json
-{
-  "id": 1,
-  "email": "xoghk0523@gmail.com",
-  "username": "태화",
-  "emailVerified": true,
-  "imageUrl": null,
-  "memberAddressResponseDtos":[
-    {
-      "id": 1,
-      "addressCode": "2818510200100080001000001",
-      "detailedAddress": "000동 001호"
-    }
-  ]
-}
-```
-
 ### 회원 주소 등록
 #### /members/address [POST]
 ##### 요청
@@ -126,13 +119,3 @@
   "detailedAddress": "000동 001호"
 }
 ```
-
-## Owner
-### 가입 시 필수 입력
-- 닉네임(unique)
-- 이메일
-- 비밀번호
-
-### 프로세스
-- 가입 요청
-- 가입 완료
