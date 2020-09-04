@@ -67,11 +67,11 @@
 ```
 
 ### 가게 배달 구역 수정
-#### /owners/shops/1/deliveryArea [POST]
+#### /owners/shops/1/deliveryTown [POST]
 ##### 요청
 ```json
 {
-  "deliveryAreaTowns": [
+  "shopDeliveryTowns": [
     {
       "townCode": "2818510200",
       "townName": "선학동"
@@ -108,7 +108,7 @@
     "buildingCenterPointX": "928964.104127",
     "buildingCenterPointY": "1937751.790796"
   },
-  "deliveryAreaTowns": [
+  "shopDeliveryTowns": [
     {
       "townCode": "2818510200",
       "townName": "선학동"
