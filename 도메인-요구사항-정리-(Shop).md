@@ -236,3 +236,176 @@
 ```
 </div>
 </details>
+
+
+<details>
+<summary>[POST] /owners/shops/{shopId}/menu-groups (가게 메뉴 그룹 추가)</summary>
+<div markdown="1">
+
+##### 요청
+```json
+{
+  "name": "String",
+  "description": "String"
+}
+```
+##### 응답
+```json
+{
+  "id": 0,
+  "shopId": 0,
+  "name": "String",
+  "description": "String",
+  "representative": true,
+  "priority": 0,
+  "status": "INACTIVE",
+  "menus": []
+}
+```
+</div>
+</details>
+
+
+<details>
+<summary>[PUT] /owners/shops/{shopId}/menu-groups/{menuGroupId} (가게 메뉴 그룹 수정)</summary>
+<div markdown="1">
+
+##### 요청
+```json
+{
+  "name": "String",
+  "description": "String"
+}
+```
+##### 응답
+```json
+{
+  "id": 0,
+  "shopId": 0,
+  "name": "String",
+  "description": "String",
+  "representative": true,
+  "priority": 0,
+  "status": "INACTIVE",
+  "menus": []
+}
+```
+</div>
+</details>
+
+
+
+<details>
+<summary>[DELETE] /owners/shops/{shopId}/menu-groups/{menuGroupId} (가게 메뉴 그룹 삭제)</summary>
+<div markdown="1">
+
+##### 응답
+```json
+  상태 코드: 200
+```
+</div>
+</details>
+
+
+
+<details>
+<summary>[POST] /owners/shops/{shopId}/menu-groups/{menuGroupId}/menus (가게 메뉴 추가)</summary>
+<div markdown="1">
+
+##### 요청
+```json
+{
+  "name": "String",
+  "description": "String",
+  "basicOptions": [
+    {
+      "name": "String",
+      "price": 0
+    }
+  ],
+}
+```
+##### 응답
+```json
+{
+  "id": 0,
+  "menuGroupId": 0,
+  "name": "String",
+  "description": "String",
+  "representative": true,
+  "priority": 0,
+  "status": "INACTIVE",
+  "optionGroups": [
+    {
+      "id": 0,
+      "name": "String",
+      "basic": true,
+      "selectable": true,
+      "priority": 0,
+      "status": "INACTIVE",
+      "options": [
+        {
+          "id": 0,
+          "optionGroupId": 0,
+          "name": "String",
+          "price": 0
+        }
+      ],
+    }
+  ]
+}
+```
+</div>
+</details>
+
+
+
+<details>
+<summary>[PUT] /owners/shops/{shopId}/menus/{menuId} (가게 메뉴 수정)</summary>
+<div markdown="1">
+
+##### 요청
+```json
+{
+  "name": "String",
+  "description": "String",
+  "basicOptions": [
+    {
+      "name": "String",
+      "price": 0
+    }
+  ],
+}
+```
+##### 응답
+```json
+{
+  "id": 0,
+  "menuGroupId": 0,
+  "name": "String",
+  "description": "String",
+  "representative": true,
+  "priority": 0,
+  "status": "INACTIVE",
+  "optionGroups": [
+    {
+      "id": 0,
+      "name": "String",
+      "basic": true,
+      "selectable": true,
+      "priority": 0,
+      "status": "INACTIVE",
+      "options": [
+        {
+          "id": 0,
+          "optionGroupId": 0,
+          "name": "String",
+          "price": 0
+        }
+      ],
+    }
+  ]
+}
+```
+</div>
+</details>
