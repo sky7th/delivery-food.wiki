@@ -27,8 +27,100 @@
 
 ## API
 
-### 회원 상세 조회
-#### /members/1 [GET]
+<details>
+<summary>[POST] /members/register (회원 가입)</summary>
+<div markdown="1">
+
+##### 요청
+```json
+{
+  "email": "String",
+  "password": "String",
+  "username": "String",
+}
+```
+##### 응답
+```json
+{
+  "id": 0,
+  "email": "String",
+  "username": "String",
+  "emailVerified": false
+}
+```
+</div>
+</details>
+
+<details>
+<summary>[POST] /members/login (회원 로그인)</summary>
+<div markdown="1">
+
+##### 요청
+```json
+{
+  "email": "String",
+  "password": "String",
+}
+```
+##### 응답
+```json
+{
+  "accessToken": "String",
+  "refreshToken": "String",
+  "tokenType": "String",
+  "expiryDuration": 0
+}
+```
+
+</div>
+</details>
+
+<details>
+<summary>[POST] /members/refresh (회원 토큰 재발급)</summary>
+<div markdown="1">
+
+##### 요청
+```json
+{
+  "refreshToken": "String"
+}
+```
+##### 응답
+```json
+{
+  "accessToken": "String",
+  "refreshToken": "String",
+  "tokenType": "String",
+  "expiryDuration": 0
+}
+```
+
+</div>
+</details>
+
+<details>
+<summary>[POST] /members/resend/verification-email (회원 가입 인증 이메일 재발송)</summary>
+<div markdown="1">
+
+##### 요청
+```json
+{
+  "email": "String",
+  "password": "String",
+}
+```
+##### 응답
+```json
+  상태 코드: 200
+```
+</div>
+</details>
+
+
+<details>
+<summary>[GET] /members/{memberId} (회원 상세 조회)</summary>
+<div markdown="1">
+
 ##### 응답
 ```json
 {
@@ -39,15 +131,21 @@
   "imageUrl": null
 }
 ```
+</div>
+</details>
 
-### 회원 주소 리스트 조회
-#### /members/address [GET]
+
+
+<details>
+<summary>[GET] /members/address (회원 주소 리스트 조회)</summary>
+<div markdown="1">
+
 ##### 응답
 ```json
 {
   "memberAddresses": [
     {
-      "id": 2,
+      "id": 0,
       "address": {
         "buildingManagementNumber": "2818510200103400000086259",
         "cityName": "인천광역시",
@@ -64,7 +162,7 @@
       "detailedAddress": "000동 101호"
     },
     {
-      "id": 3,
+      "id": 0,
       "address": {
         "buildingManagementNumber": "2818510200103400000106564",
         "cityName": "인천광역시",
@@ -83,9 +181,14 @@
   ]
 }
 ```
+</div>
+</details>
 
-### 회원 주소 등록
-#### /members/address [POST]
+
+<details>
+<summary>[POST] /members/address (회원 주소 등록)</summary>
+<div markdown="1">
+
 ##### 요청
 ```json
 {
@@ -101,9 +204,14 @@
   "detailedAddress": "000동 000호"
 }
 ```
+</div>
+</details>
 
-### 회원 주소 수정
-#### /members/address/1 [PUT]
+
+<details>
+<summary>[POST] /members/address/{memberAddressId} (회원 주소 수정)</summary>
+<div markdown="1">
+
 ##### 요청
 ```json
 {
@@ -119,3 +227,16 @@
   "detailedAddress": "000동 001호"
 }
 ```
+</div>
+</details>
+
+<details>
+<summary>[DELETE] /members/address/{memberAddressId} (회원 주소 제거)</summary>
+<div markdown="1">
+
+##### 응답
+```json
+  상태 코드: 200
+```
+</div>
+</details>
