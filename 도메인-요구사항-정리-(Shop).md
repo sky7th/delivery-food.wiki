@@ -46,8 +46,13 @@
 - 주문안내 수정
 - 원산지 수정
 
-### 가게 입점 신청
-#### /owners/shops/apply [POST]
+
+## API
+
+<details>
+<summary>[POST] /owners/shops/apply (가게 입점 신청)</summary>
+<div markdown="1">
+
 ##### 요청
 ```json
 {
@@ -63,22 +68,153 @@
 ```
 ##### 응답
 ```json
-상태코드 200 OK면 완료
+{
+  "id": "1",
+  "name": "000치킨",
+  "operatingTime": "00:00 ~ 00:00",
+  "status": "NOT_APPROVAL",
+  "deliveryType": "DELIVERABLE",
+  "minOrderAmount": 10000,
+  "businessNumber": "123123123",
+  "introduction": "000치킨입니다~ 마싯닭이말입니닭",
+  "telNumber": "032-0000-0000",
+  "address": null
+}
+```
+</div>
+</details>
+
+
+<details>
+<summary>[GET] /owners/shops (가게 리스트 조회)</summary>
+<div markdown="1">
+
+##### 응답
+```json
+{
+  "shops": [
+    {
+      "id": 0,
+      "name": "000치킨",
+      "operatingTime": "00:00 ~ 00:00",
+      "status": "NOT_APPROVAL",
+      "deliveryType": "DELIVERABLE",
+      "minOrderAmount": 10000,
+      "introduction": "000치킨입니다~ 마싯닭이말입니닭",
+      "telNumber": "032-0000-0000"
+    }
+  ]
+}
+```
+</div>
+</details>
+
+<details>
+<summary>[GET] /owners/shops/{shopId} (가게 상세 조회)</summary>
+<div markdown="1">
+
+##### 응답
+```json
+{
+  "id": 0,
+  "name": "000치킨",
+  "operatingTime": "00:00 ~ 00:00",
+  "status": "NOT_APPROVAL",
+  "deliveryType": "DELIVERABLE",
+  "minOrderAmount": 10000,
+  "businessNumber": "123123123",
+  "introduction": "000치킨입니다~ 마싯닭이말입니닭",
+  "telNumber": "032-0000-0000",
+  "address": {
+        "buildingManagementNumber": "String",
+        "cityName": "String",
+        "countryName": "String",
+        "townName": "String",
+        "administrativeBuildingName": "String",
+        "zipCode": "String",
+        "roadName": "String",
+        "buildingDetailName": "String",
+        "buildingNameForCountry": "String",
+        "buildingCenterPointX": 0.00,
+        "buildingCenterPointY": 0.00
+      }
+}
+```
+</div>
+</details>
+
+
+<details>
+<summary>[PATCH] /owners/shops/{shopId}/open (가게 오픈)</summary>
+<div markdown="1">
+
+##### 응답
+```json
+{
+  "id": 0,
+  "name": "000치킨",
+  "operatingTime": "00:00 ~ 00:00",
+  "status": "ACTIVE",
+  "deliveryType": "DELIVERABLE",
+  "minOrderAmount": 10000,
+  "introduction": "000치킨입니다~ 마싯닭이말입니닭",
+  "telNumber": "032-0000-0000"
+}
 ```
 
-### 가게 배달 구역 수정
-#### /owners/shops/1/deliveryTown [POST]
+</div>
+</details>
+
+
+<details>
+<summary>[PATCH] /owners/shops/{shopId}/close (가게 닫기)</summary>
+<div markdown="1">
+
+##### 응답
+```json
+{
+  "id": 0,
+  "name": "000치킨",
+  "operatingTime": "00:00 ~ 00:00",
+  "status": "IN_ACTIVE",
+  "deliveryType": "DELIVERABLE",
+  "minOrderAmount": 10000,
+  "introduction": "000치킨입니다~ 마싯닭이말입니닭",
+  "telNumber": "032-0000-0000"
+}
+```
+
+</div>
+</details>
+
+
+<details>
+<summary>[DELETE] /owners/shops/{shopId} (가게 삭제)</summary>
+<div markdown="1">
+
+##### 응답
+```json
+  상태 코드: 200
+```
+</div>
+</details>
+
+
+<details>
+<summary>[POST] /owners/shops/{shopId}/deliveryTown (가게 배달 구역 수정)</summary>
+<div markdown="1">
+
 ##### 요청
 ```json
 {
   "shopDeliveryTowns": [
     {
-      "townCode": "2818510200",
-      "townName": "선학동"
+      "townCode": "String",
+      "townName": "String"
     },
     {
-      "townCode": "2818510300",
-      "townName": "연수동"
+      "townCode": "String",
+      "townName": "String"
     }
   ]
 }
@@ -86,37 +222,17 @@
 ##### 응답
 ```json
 {
-  "name": "000치킨",
-  "status": "ACTIVE",
-  "operatingTime": "00:00 ~ 00:00",
-  "deliveryType": "DELIVERABLE",
-  "minOrderAmount": 10000,
-  "businessNumber": "123123123",
-  "introduction": "000치킨입니다~ 마싯닭이말입니닭",
-  "guide": "할인행사 000 중입니다~",
-  "telNumber": "032-0000-0000",
-  "address": {
-    "buildingManagementNumber": "2818510200100310003000001",
-    "cityName": "인천광역시",
-    "countryName": "연수구",
-    "townName": "선학동",
-    "administrativeBuildingName": "선학동",
-    "zipCode": "선학동",
-    "roadName": "경원대로588번길",
-    "buildingDetailName": "주건축물제1동",
-    "buildingNameForCountry": "향모빌딩",
-    "buildingCenterPointX": "928964.104127",
-    "buildingCenterPointY": "1937751.790796"
-  },
   "shopDeliveryTowns": [
     {
-      "townCode": "2818510200",
-      "townName": "선학동"
+      "townCode": "String",
+      "townName": "String"
     },
     {
-      "townCode": "2818510201",
-      "townName": "연수동"
+      "townCode": "String",
+      "townName": "String"
     }
   ]
 }
 ```
+</div>
+</details>
